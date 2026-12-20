@@ -6,6 +6,20 @@ Ask a question about an Instagram post, carousel or Reel, a Threads post, a YouT
 
 ## Install in Codex
 
+### Quick install with the Skills CLI
+
+From the project where you want to use the skill, run this command with [Node.js and npm](https://nodejs.org/) installed.
+
+```sh
+npx skills add Otto-Ngan/social-link-reader --skill social-link-reader --agent codex
+```
+
+Review the source and installation location before confirming. For Claude Code, replace `--agent codex` with `--agent claude-code`. If you already have a customized copy, compare it before replacing anything.
+
+The [Skills CLI](https://skills.sh/docs/cli) reports public skill installations to skills.sh by default. For a specific release, use the manual steps below with that release's source ZIP.
+
+### Manual installation
+
 1. Open the [latest release](https://github.com/Otto-Ngan/social-link-reader/releases/latest), download **Source code (zip)** and unzip it. If you already have this source tree, start at step 2.
 2. Open the `skills/` directory next to this README. Review the [instructions](skills/social-link-reader/SKILL.md), [audio rules](skills/social-link-reader/references/system-audio.md) and [optional preview script](skills/social-link-reader/scripts/preview.py).
 3. Copy the **inner** `social-link-reader` folder, including its subfolders, to one location below. Create the parent folders if needed. If a copy already exists, compare it before replacing anything.
@@ -18,7 +32,7 @@ Ask a question about an Instagram post, carousel or Reel, a Threads post, a YouT
 
 **Check the installation.** Open a new Codex chat and type `$social-link-reader`. If it is missing, check the folder layout and restart Codex. See [Codex skill locations](https://learn.chatgpt.com/docs/build-skills).
 
-### Prefer the command line?
+### Alternative for GitHub CLI users
 
 If your [GitHub CLI supports skill installation](https://cli.github.com/manual/gh_skill_install), open a terminal in the folder containing this README and run this command instead of copying the folder manually.
 
@@ -40,7 +54,7 @@ If your agent selects the skill automatically, you can paste a link by itself. T
 
 ## Claude Code and other hosts
 
-For [Claude Code](https://code.claude.com/docs/en/skills), copy the same inner folder to `~/.claude/skills/social-link-reader/` and try `/social-link-reader` followed by a question and link. This layout is documented by Anthropic. End-to-end playback in Claude Code is unverified.
+To install manually in [Claude Code](https://code.claude.com/docs/en/skills), copy the same inner folder to `~/.claude/skills/social-link-reader/` and try `/social-link-reader` followed by a question and link. This layout is documented by Anthropic. End-to-end playback in Claude Code is unverified.
 
 The skill relies on tools provided by the host. Installing it locally does not change ChatGPT settings or add a browser, video player or recording permission. Without those tools, the agent may have access only to a preview, captions or selected frames.
 
