@@ -1,6 +1,6 @@
 interface:
-  display_name: "IG、Threads 同 YouTube 只讀理解"
-  short_description: "只讀 IG、Threads、YouTube 同 Shorts，每次擷取系統聲音前先問你"
-  default_prompt: "用 $social-link-reader 睇呢條連結，簡短答我嘅問題，每次擷取系統聲音前都要先問我。"
+  display_name: "Social Link Reader"
+  short_description: "Read Instagram, Threads and YouTube links, including Shorts"
+  default_prompt: "Use $social-link-reader to answer my question about this link briefly. Ask before each system audio capture."
 policy:
   allow_implicit_invocation: true
