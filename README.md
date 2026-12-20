@@ -1,57 +1,64 @@
-# social-link-reader
+# Social Link Reader
 
-A read-only Codex skill for Instagram, Threads, YouTube and Shorts. It replies in Cantonese by default. Each system audio sample requires separate consent.
+Ask a question about an Instagram post, carousel or Reel, a Threads post, a YouTube video or a Short. Get a short answer in chat, with a clear explanation of what the agent could see or hear.
 
-貼一條公開連結，讓 Codex 直接回答你對內容的問題。只貼連結時，它會用一兩句繁體廣東話概括重點。你可以追問某段對白、某張相或影片某一秒發生的事。
+**Read-only.** No account actions, transcript exports or audio files. Recording is off by default. Every system audio sample requires your separate approval.
 
-**v1.4.0** 支援 Instagram 貼文、輪播、Reels、Threads 貼文、YouTube 影片、Shorts、手機版連結及 `youtu.be` 短網址。
+## Install in Codex
 
-## 用法
+1. Open the [latest release](https://github.com/Otto-Ngan/social-link-reader/releases/latest), download **Source code (zip)** and unzip it. If you already have this source tree, start at step 2.
+2. Open the `skills/` directory next to this README. Review the [instructions](skills/social-link-reader/SKILL.md), [audio rules](skills/social-link-reader/references/system-audio.md) and [optional preview script](skills/social-link-reader/scripts/preview.py).
+3. Copy the **inner** `social-link-reader` folder, including its subfolders, to one location below. Create the parent folders if needed. If a copy already exists, compare it before replacing anything.
 
-在 Codex 輸入 `$social-link-reader`，再貼上連結。若環境已自動選用這個 Skill，可以只貼連結。
-
-| 你可以這樣問 | 處理方式 |
+| Where to use it | Final location of the main file |
 | --- | --- |
-| 「呢個 Reel 示範緊咩？」 | 核對原帖，按實際可見的步驟回答。 |
-| 「呢條片 1:20 嗰陣發生咩事？」 | 優先查看指定時間附近的畫面。 |
-| 「淨係聽原聲，講者想表達咩？」 | 只用聽到的內容回答。無法取得音訊時會說明限制。 |
+| All projects on Windows | `%USERPROFILE%\.agents\skills\social-link-reader\SKILL.md` |
+| All projects on macOS or Linux | `~/.agents/skills/social-link-reader/SKILL.md` |
+| Only this project | `.agents/skills/social-link-reader/SKILL.md` under the project root |
 
-## 安裝到 Codex
+**Check the installation.** Open a new Codex chat and type `$social-link-reader`. If it is missing, check the folder layout and restart Codex. See [Codex skill locations](https://learn.chatgpt.com/docs/build-skills).
 
-先檢查 [Skill 指引](skills/social-link-reader/SKILL.md)、[系統聲音流程](skills/social-link-reader/references/system-audio.md) 和 [預覽腳本](skills/social-link-reader/scripts/preview.py)。按你的環境選一種方式安裝，避免重複。
+### Prefer the command line?
 
-### 手動安裝
-
-從 GitHub 下載原始碼並解壓，將整個 [`skills/social-link-reader`](skills/social-link-reader/) 資料夾複製到以下其中一個位置。保留所有子資料夾，確認 `SKILL.md` 在目標目錄的第一層。
-
-| 使用範圍 | 目標目錄 |
-| --- | --- |
-| 目前專案 | `.agents/skills/social-link-reader/` |
-| 目前使用者的所有專案 | `~/.agents/skills/social-link-reader/` |
-
-已有同名 Skill 時，先比較兩份內容。安裝後可在 Codex 輸入 `$social-link-reader` 檢查能否選取。若未出現，請重新啟動 Codex。詳見 [OpenAI Skills 指南](https://learn.chatgpt.com/docs/build-skills)。
-
-### GitHub CLI
-
-若已安裝支援 [`gh skill install`](https://cli.github.com/manual/gh_skill_install) 的 GitHub CLI，且此儲存庫已發佈 `v1.4.0` 標籤，可用以下指令。把 `OWNER` 換成儲存庫擁有者的 GitHub 用戶名或組織名。
+If your [GitHub CLI supports skill installation](https://cli.github.com/manual/gh_skill_install), open a terminal in the folder containing this README and run this command instead of copying the folder manually.
 
 ```sh
-gh skill install OWNER/social-link-reader social-link-reader@v1.4.0 --agent codex --scope user
+gh skill install . social-link-reader --from-local --agent codex --scope user
 ```
 
-## 私隱及使用限制
+## Try it
 
-- Skill 提供操作指引。讀取畫面和聽取原聲需要主機本身支援相關工具。安裝不會改動你的 ChatGPT 自訂指令、全域指引或系統權限。
-- 預設不錄音。優先直接分析指定媒體。若需要擷取系統聲音，會先說明影片、片段、時長及暫存方式。**每次都要你明確批准，一次最多 15 秒。** 重試或換片段須重新批准。系統輸出可能混入其他程式的聲音，批准前請先暫停其他聲源。
-- 不使用麥克風，不改音量，不輸出逐字稿或音檔。主機無法私下分析或安全清理暫存時，跳過系統擷取。這些規則由執行 Skill 的代理遵守，無法在作業系統層級隔離其他程式的聲音。
-- 不操作社交帳戶或繞過登入限制。一般瀏覽可能留下觀看紀錄。若只能讀到標題、預覽或字幕，會指出實際可核實的部分。
+Replace `<link>` with a public video URL.
 
-## 開發與測試
+```text
+$social-link-reader What happens around 0:10 in this video? <link>
+```
 
-可選的 Python 3.10+ 預覽腳本只使用標準庫。`--resolve` 只在本機整理連結。一般預覽模式會向相應平台讀取公開文字資料。YouTube 預覽只取官方 oEmbed 的標題及頻道。腳本不會播放影片或錄音。
+Try asking which step the creator demonstrates, what changes between two slides, or what the speaker means. For an audio-only answer, ask "What does the speaker mean? Use only the original audio. Skip recording." If the sound is unavailable, the agent should say so.
 
-在儲存庫根目錄執行以下命令，使用模擬資料測試網址、轉址、回應大小、錯誤處理及預覽限制。測試不需要登入、連網或錄音。
+If your agent selects the skill automatically, you can paste a link by itself. The skill follows your language preference or the language of your question. A bare link with no language preference gets a one- or two-sentence summary in English.
+
+## Claude Code and other hosts
+
+For [Claude Code](https://code.claude.com/docs/en/skills), copy the same inner folder to `~/.claude/skills/social-link-reader/` and try `/social-link-reader` followed by a question and link. This layout is documented by Anthropic. End-to-end playback in Claude Code is unverified.
+
+The skill relies on tools provided by the host. Installing it locally does not change ChatGPT settings or add a browser, video player or recording permission. Without those tools, the agent may have access only to a preview, captions or selected frames.
+
+## Privacy and limitations
+
+- The agent stops at sign-in requirements, access challenges and blocked posts. Opening a public page may count as a view.
+- Direct analysis of the requested media comes first. Before any system audio capture, the agent must identify the video, time range, duration and cleanup plan. Other apps may be audible, so pause them first.
+- Each approval covers **one start attempt, up to 15 seconds**. A shorter approved limit takes priority. Every retry or new segment needs fresh approval. The agent must leave the microphone, volume and mute settings alone.
+- The agent must skip capture if private analysis or safe cleanup is unavailable. These are instructions for the agent. They cannot isolate other apps at the operating system level.
+
+## Optional preview tool and tests
+
+The Python 3.10+ helper uses the standard library. Its `--resolve` mode validates URLs offline. Preview mode requests public metadata over HTTPS from the supported site. For YouTube this is limited to the title and channel via the official oEmbed service. The helper cannot play video or record audio.
+
+Run the offline tests from the repository root.
 
 ```sh
 python -I -B tests/test_preview.py -v
 ```
+
+[MIT license](LICENSE)
