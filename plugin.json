@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "social-link-reader",
+  "version": "1.4.0",
+  "description": "Read Instagram, Threads and YouTube links, including Shorts. Each system audio sample needs separate approval. No transcript or media exports."
+}
